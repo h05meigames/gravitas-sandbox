@@ -1,49 +1,37 @@
-# GRAVITAS — a physics sandbox
+# GRAVITAS — Physics Sandbox
 
 [![make.fun bounty](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
 [![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/h05meigames/gravitas-sandbox/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
 [![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/h05meigames/gravitas-sandbox/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
 
-A 2D physics sandbox game built for the [make.fun bounty "Make the best physics sandbox game"](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300) — $100 in USDC, 50 paid places. Enter through my referral link: https://make.fun/r/0ene8b3q
+A 2D physics sandbox that runs in a desktop browser from static files — no network, no build step. Build with beams, blocks, balls, wheels and ropes, swing the crane's wrecking ball, and take on three scored challenges.
 
-## Play it
+Bounty: https://make.fun/bounty/best-physics-sandbox-game-20261129-0300 — Referral: https://make.fun/r/0ene8b3q
 
-Open `game/index.html` in desktop Chrome (or serve `game/` with any static
-server, e.g. `node serve.ts` → http://localhost:8080). No network requests,
-no build step, no libraries — the physics engine is hand-rolled.
+## Play
 
-## The game
+```sh
+node serve.ts
+# open http://localhost:8080
+```
 
-Build with a toolbar of parts — **beams, blocks, balls, wheels, ropes and a
-wrecking ball** — on a hand-written rigid-body engine (gravity, SAT
-collisions, impulse + friction, distance joints that strain and snap).
-Drag to span a beam between two points and it pins itself to whatever it
-touches; ropes only pull when taut; the wrecking ball hangs from a crane
-line and swings.
+## Tools
 
-Three challenges beyond free play, each with a score:
+- **Beam (1)** — drag from one point to another; both ends pin to whatever they touch (terrain, bodies, or a fixed point).
+- **Block (2) / Ball (3) / Wheel (4)** — click to drop a part.
+- **Rope (5)** — click two anchor points; a rope only pulls when it goes taut, and snaps under too much tension.
+- **Grab (6)** — pick up any body and throw it. Grab the wrecking ball and swing it into your tower.
 
-- **Tower** — build a tower that reaches the gold line at the top.
-- **Knockdown** — knock every starred crate off its platform.
-- **Bridge** — span the gap in the cliffs, then press DRIVE and get the
-  rover across.
+## Challenges
 
-Plus: pause (Space), gravity presets Moon / Earth / Jupiter (G), reset (R),
-clear (C), grab-and-throw any body with the Grab tool, and a best score
-saved locally.
+- **Tower** — stack parts past the gold line and hold them there.
+- **Knockdown** — knock every star crate off the high platform.
+- **Bridge** — span the gap with beams, press **DRIVE (D)**, and carry the rover to the far cliff.
 
-## How it is built
+## Keys
 
-- `game/src/physics.js` — the engine: bodies, SAT collision, joints.
-- `game/src/world.js` — terrain, spawning, challenges and scoring.
-- `game/src/render.js` — canvas drawing: materials, stress, toolbar, HUD.
-- `game/src/input.js` — mouse + keyboard, ghost previews, toolbar hits.
-- `game/src/shots.js` — the four staged screenshot scenes.
-- `game/src/main.js` — boot and the fixed-step loop.
-- `game/src/config.js`, `game/src/random.js` — constants and seeded RNG.
-- `main.ts` — hands the game in: copies `game/` + `screenshots/` to
-  `/output` and writes `/output/dossier.json`.
+Space pause · G cycle gravity (Moon / Earth / Jupiter) · R reset · C clear built parts · D drive the rover · 1–6 tools. Best scores save locally.
 
-## License
+## Engine
 
-MIT — see `LICENSE`.
+Hand-rolled in `game/src/physics.js`: gravity, SAT collision between circles and boxes, impulses with friction and restitution, and position-based pin and rope joints that can break under tension. No physics library is used.
